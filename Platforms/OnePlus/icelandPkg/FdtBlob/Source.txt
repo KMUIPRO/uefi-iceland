@@ -1,0 +1,20 @@
+FDT blob source for the provisional iceland UEFI scaffold.
+
+CURRENT (provisional):
+  Source: live Android /sys/firmware/fdt captured read-only from the target tablet
+          (OPD2513, 12GB+256GB) on 2026-12-12.
+  Local copy: device-evidence/dump/fdt.dtb (1,848,213 bytes; SHA-256 below)
+  Notes: Android runtime FDT, contains the device's real memory/reserved-memory/
+         panel/UFS nodes; large (has __symbols__ etc.). Trim with dtc on Linux
+         before final use:
+             dtc -I dtb -O dtb -o oneplus-iceland-trimmed.dtb fdt.dtb   # then prune nodes
+
+RECOMMENDED REPLACEMENTS (either):
+  1) mainline Linux DTB for iceland (OPD2513/OPD2514):
+       repos: mzakamin-hub/iceland-linux, FantomoTchi7/kaanapali-mainline-linux
+       (pma120/infiniti used the latter: commit 32514fcf0d6f24e2c40a9896b459d7c2726162d5)
+  2) DTB extracted from the stock vendor_boot_a partition (backed up in
+     device-evidence/backup/opd2513-backup.tar).
+
+SHA-256 of the provisional blob:
+  A2760CEE1DBF231D13C80E39137EA11A1AEF65A3D48615E1F068C950694A1A77
